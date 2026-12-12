@@ -112,6 +112,8 @@ docs/**
 !docs/mobile-terminal-shortcut-bar.md
 !docs/connectors/
 !docs/connectors/**
+!docs/knowledge_layer/
+!docs/knowledge_layer/**
 
 .stably/*
 !.stably/docs/
@@ -132,7 +134,8 @@ playwright-report/
 
 # Agent skills are installed per machine.
 /.claude/skills/
-/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/orca-knowledge-layer/
 /skills-lock.json
 
 # Generated Clawpatch state includes machine-local paths and review records.
@@ -165,3 +168,6 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+# Python bytecode from scripts/knowledge_*.py.
+__pycache__/

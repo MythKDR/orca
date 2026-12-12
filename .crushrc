@@ -1,0 +1,13 @@
+# Orca knowledge layer: deliver domain docs to Crush through hooks.
+# See docs/knowledge_layer/_model-adapters.md, section "Crush / DeepSeek-class models".
+# The script resolves the repository root itself; hooks also work from a subdirectory.
+hook add PreToolUse --name orca-kb \
+  --matcher '^(edit|multiedit|write|lsp_replace_symbol|download)$' \
+  --command 'unset GIT_DIR GIT_WORK_TREE; r=$(git -C "${CRUSH_PROJECT_DIR:-.}" rev-parse --show-toplevel 2>/dev/null) && [ -x "$r/scripts/knowledge_hook.sh" ] || { cat >/dev/null; exit 0; }; "$r/scripts/knowledge_hook.sh" crush PreToolUse' \
+  --timeout 30
+hook add PostToolUse --name orca-kb-view --matcher '^view$' \
+  --command 'unset GIT_DIR GIT_WORK_TREE; r=$(git -C "${CRUSH_PROJECT_DIR:-.}" rev-parse --show-toplevel 2>/dev/null) && [ -x "$r/scripts/knowledge_hook.sh" ] || { cat >/dev/null; exit 0; }; "$r/scripts/knowledge_hook.sh" crush PostToolUse' \
+  --timeout 30
+hook add PostCompact --name orca-kb-compact \
+  --command 'unset GIT_DIR GIT_WORK_TREE; r=$(git -C "${CRUSH_PROJECT_DIR:-.}" rev-parse --show-toplevel 2>/dev/null) && [ -x "$r/scripts/knowledge_hook.sh" ] || { cat >/dev/null; exit 0; }; "$r/scripts/knowledge_hook.sh" crush PostCompact' \
+  --timeout 30
