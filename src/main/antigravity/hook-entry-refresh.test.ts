@@ -833,6 +833,8 @@ describe('Antigravity startup hook refresh', () => {
       ]
       const customPsArgs = [...psArgs, '--custom']
       const orphanedCmdArgs = ['/c', 'C:\\Users\\alice\\.orca\\agent-hooks\\antigravity-stop.cmd']
+      // #56312's quoted guard, which agy's Go `cmd /c` launchers cannot run.
+      const legacyQuotedGuard = `C:\\Windows\\System32\\cmd.exe /d /v:off /c "if exist ${orphanedCmdArgs[1]} (call ${orphanedCmdArgs[1]} 2>nul || exit /b 0) else (echo {})"`
       const foreignCmdArgs = ['/c', 'C:\\team\\agent-hooks\\antigravity-stop.cmd']
 
       seed(
@@ -850,7 +852,8 @@ describe('Antigravity startup hook refresh', () => {
             ],
             Stop: [
               { type: 'command', command: 'cmd.exe', args: orphanedCmdArgs, timeout: 10 },
-              { type: 'command', command: 'cmd.exe', args: foreignCmdArgs, timeout: 15 }
+              { type: 'command', command: 'cmd.exe', args: foreignCmdArgs, timeout: 15 },
+              { type: 'command', command: legacyQuotedGuard, timeout: 30 }
             ]
           }
         })}\n`
@@ -884,6 +887,10 @@ describe('Antigravity startup hook refresh', () => {
         args: foreignCmdArgs,
         timeout: 15
       })
+      expect(after.Stop[2].command).toMatch(/^[^"]*(if exist |-EncodedCommand )[^"]*$/i)
+      const repairedRaw = readFileSync(configPath(), 'utf8')
+      await service.refreshManagedScripts()
+      expect(readFileSync(configPath(), 'utf8')).toBe(repairedRaw)
     } finally {
       Object.defineProperty(process, 'platform', { configurable: true, value: platform })
     }
