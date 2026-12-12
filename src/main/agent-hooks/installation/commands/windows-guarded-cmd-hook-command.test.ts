@@ -248,6 +248,13 @@ describe('Windows guarded cmd.exe batch hook command', () => {
           expect(presentStop.code).toBe(0)
           expect(presentStop.stderr).toBe('')
           expect(presentStop.stdout.trim()).toBe('{"decision":""}')
+
+          // A failing script fails open only if the carets reach the inner cmd.exe as 2>nul and ||.
+          if (!preToolCmd.includes('-EncodedCommand')) {
+            writeFileSync(preToolPath, '@echo off\r\necho boom 1>&2\r\nexit /b 1\r\n')
+            const failingPreTool = runViaCmd(preToolCmd)
+            expect(failingPreTool).toMatchObject({ code: 0, stderr: '', timedOut: false })
+          }
         }
       } finally {
         rmSync(dir, { recursive: true, force: true })
