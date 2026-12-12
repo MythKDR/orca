@@ -219,7 +219,15 @@ describe('Windows guarded cmd.exe batch hook command', () => {
             }),
           // agy statusline and pre-1.5.8 hooks: Go exec.Command("cmd", "/c", command) escaping.
           (command: string) =>
-            runProcessSync({ program: cmdExe, args: ['/c', command], timeoutMs: 5000 })
+            runProcessSync({ program: cmdExe, args: ['/c', command], timeoutMs: 5000 }),
+          // agy run_command tool (cortex escapeOuterCmd), not hooks: `cmd /d /s /c "<command>"`.
+          (command: string) =>
+            runProcessSync({
+              program: cmdExe,
+              args: ['/d', '/s', '/c', `"${command}"`],
+              windowsVerbatimArguments: true,
+              timeoutMs: 5000
+            })
         ]
 
         for (const runViaCmd of launchers) {
