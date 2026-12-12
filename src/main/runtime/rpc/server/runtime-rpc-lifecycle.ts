@@ -264,7 +264,7 @@ export class RuntimeRpcLifecycle extends RuntimeRpcWebSocketDispatch {
         )
       },
       onBinary: (socket, bytes) => {
-        this.handleWebSocketBinaryMessage(bytes, socket.ws)
+        this.handleWebSocketBinaryMessage(bytes, socket.ws, socket)
       },
       onReady: (socket, firstPairedDevice) => {
         connectionLog.record('connected', socket)
