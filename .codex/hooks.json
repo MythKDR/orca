@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'unset GIT_DIR GIT_WORK_TREE; r=\"$(git rev-parse --show-toplevel 2>/dev/null)\" && [ -x \"$r/scripts/knowledge_hook.sh\" ] || { cat >/dev/null; exit 0; }; exec \"$r/scripts/knowledge_hook.sh\" codex \"$1\"' orca-kb SessionStart",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'unset GIT_DIR GIT_WORK_TREE; r=\"$(git rev-parse --show-toplevel 2>/dev/null)\" && [ -x \"$r/scripts/knowledge_hook.sh\" ] || { cat >/dev/null; exit 0; }; exec \"$r/scripts/knowledge_hook.sh\" codex \"$1\"' orca-kb PreToolUse",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

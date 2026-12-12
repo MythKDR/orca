@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../../shared/identifiers/non-secure-context-uuid'
 
 type VideoFrameMessage = {
@@ -55,6 +57,7 @@ export function useEmulatorVideoStream(
   /** The iOS pane's stream; main reads a paired server's video through its forward. */
   streamUrl?: string
 ): { canvasRef: React.RefObject<HTMLCanvasElement | null>; error: string | null } {
+  const t = useTranslate()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // Key errors to their stream so a dead stream's error never reaches its replacement's first render.
   const streamIdentity = `${deviceId}:${streamKey}:${enabled}:${streamUrl ?? ''}`
@@ -295,7 +298,14 @@ export function useEmulatorVideoStream(
           })
         )
       } catch (err) {
-        fatal(err instanceof Error ? err.message : 'Failed to decode a video frame.')
+        fatal(
+          err instanceof Error
+            ? err.message
+            : translate(
+                'components.emulator.stream.decodeFailed',
+                'Failed to decode a video frame.'
+              )
+        )
       }
     })
 
@@ -309,7 +319,10 @@ export function useEmulatorVideoStream(
   if (enabled && deviceId && !hasWebCodecs()) {
     return {
       canvasRef,
-      error: 'This build does not support WebCodecs H.264 decoding.'
+      error: t(
+        'components.emulator.stream.codecUnsupported',
+        'This build does not support WebCodecs H.264 decoding.'
+      )
     }
   }
   return { canvasRef, error: failure?.identity === streamIdentity ? failure.message : null }

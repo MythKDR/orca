@@ -2,6 +2,17 @@
 
 - Run tests and agent-launched apps with `ORCA_BACKGROUND_LAUNCH=1`. Never show, focus or activate windows on the user's desktop; use CDP screenshots of hidden renderers.
 
+# Knowledge layer
+
+Domain knowledge (architecture, invariants, gotchas) lives in `docs/knowledge_layer/`, not in this file. Route before you read:
+
+```bash
+python3 scripts/knowledge_router.py --query "<task>"
+python3 scripts/knowledge_router.py --path <file you will edit>
+```
+
+Read only the docs it returns; `_index.md` and `_gaps.md` cover the rest. After changing behavior, update the matching domain doc and run `python3 scripts/knowledge_router.py --validate`. Maintenance rules: `docs/knowledge_layer/CONTRIBUTING.md`.
+
 # Checks
 
 - Gate: `pnpm check:changed` runs format, lint, typecheck and the tests your change affects. Run it once when done. Never `--no-verify`.

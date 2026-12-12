@@ -26646,6 +26646,12 @@
       "web": {
         "pairFromTerminal": "To pair a phone with this server, open a terminal and run `orca pair --mobile`."
       }
+    },
+    "emulator": {
+      "stream": {
+        "codecUnsupported": "This build does not support WebCodecs H.264 decoding.",
+        "decodeFailed": "Failed to decode a video frame."
+      }
     }
   },
   "dashboardPopout": {

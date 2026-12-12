@@ -1,0 +1,1 @@
+../../docs/knowledge_layer/domains/plugins-skills-mcp.md
