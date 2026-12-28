@@ -1,10 +1,10 @@
 // Once per bot, its first worker start for its owner in a direct chat says they can ask it to do code
 // work itself.
-import { isBotGroupMemberSession } from '../../../../../../../shared/bots/bot-group'
-import { BotItemError } from '../../../../../../bots/bot-item-error'
+import { isBotGroupMemberSession } from '#shared/bots/groups/bot-group'
+import { botOfSession } from '../../../../../../bots/chats/bot-session-tabs'
 import { sessionCallerOf } from '../../../../../orchestration/addressing/orchestration-caller-identity'
 import type { RpcContext } from '../../../../core'
-import { itemsWriter, type BotItemWriter } from '../../../bots-items-caller'
+import { ownBotChat, type BotItemWriter } from '../../../bots/items/items-caller'
 import { readBotTurn } from '../../messaging/bot-turn-read'
 import { withCodeWorkTipNext } from '../../receipt-next'
 
@@ -21,9 +21,14 @@ async function prepareClaim({
   orchestrationCaller
 }: TipContext): Promise<(() => Promise<boolean>) | false> {
   const sessionId = sessionCallerOf(orchestrationCaller)?.sessionId
-  const chat = sessionId ? ownChat(runtime, sessionId) : null
+  // First, as `ownChat` reads the database and most starts come after the tip.
+  if (!sessionId || botOfSession(runtime.bots, sessionId)?.codeWorkTip === 'shown') {
+    return false
+  }
+  const chat = ownBotChat(runtime, sessionId)
   const bot = chat?.bot
-  if (!bot || bot.codeWorkTip === 'shown') {
+  // While the bot does the work itself, the tip stays due for a later change back.
+  if (!bot || runtime.bots.workChoices(bot).codeWork === 'self') {
     return false
   }
   if (!bot.codeWorkTip) {
@@ -78,18 +83,6 @@ async function answersOwnerDirectly(
     // What the owner types into a thread's chat can post to that thread.
     (!link || link.bot?.kind === 'bot-chat' || inDirectMessage)
   )
-}
-
-/** Null for a worker, a background run and anyone's own agent. */
-function ownChat(runtime: TipContext['runtime'], sessionId: string) {
-  try {
-    return itemsWriter(sessionId, { runtime, pairedDeviceId: undefined })
-  } catch (error) {
-    if (error instanceof BotItemError) {
-      return null
-    }
-    throw error
-  }
 }
 
 function warnTip(error: unknown): false {
