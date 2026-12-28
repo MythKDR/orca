@@ -5136,15 +5136,6 @@
         "c72a5fb234": "Yeniden Başlat",
         "6133594b12": "Eski hesabı koru"
       },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "Bildirimi kapat",
-        "94cc673726": "Anladım",
-        "fc5cc29955": "Vazgeç",
-        "d1deebb050": "Gizlilik politikası",
-        "958d2cc31b": "Hangi özellikleri kullandığınızın anonim sayıları, neyi öncelikli geliştireceğimize karar vermemize yardımcı olur. Dosya içeriği, istemler, terminal çıktısı veya sizi tanımlayan hiçbir şey gönderilmez. Ayarlar -> Gizlilik ve Telemetri'den istediğiniz zaman değiştirebilirsiniz.",
-        "9784b4d7bc": "Sırada neyi geliştireceğimize karar vermemize yardımcı olun",
-        "fcbee32f08": "Telemetri bildirimi"
-      },
       "GitHubItemDialog": {
         "3cd5ae5b7b": "Değiştirilen dosya yok.",
         "filesUnavailable": "Değiştirilen dosyalar yüklenemedi.",
@@ -11770,14 +11761,6 @@
           "db3228e01a": "İnceleme dosyası açıldı",
           "a2b3505c77": "İnceleme dosyası oluşturuldu"
         },
-        "PrivacyPane": {
-          "36e0e2e63b": "ortam değişkeni. Yeniden etkinleştirmek için değişkeni kaldırın ve yeniden başlatın.",
-          "79a0f3c16c": "Telemetri şu nedenle devre dışı:",
-          "e3970bbbf5": "Bir CI ortam değişkeni ayarlandığı için telemetri devre dışı. Değişkeni kaldırın ve yeniden başlatın.",
-          "fe904ac984": "Anonim kullanım verilerini paylaş",
-          "77410e0566": "Gizlilik politikası",
-          "8bfdd23a88": "Orca'yı geliştirmeye yardımcı olmak için anonim özellik kullanımı ve hata sayılarını gönderin."
-        },
         "QuickCommandsList": {
           "noSearchMatches": "Bu aramayla eşleşen komut yok."
         },
@@ -14010,16 +13993,6 @@
         "privacy": {
           "search": {
             "3922051573": "veri",
-            "e8bc614a18": "devre dışı bırak",
-            "d8191ae5ca": "ortam değişkeni",
-            "94e04427f6": "env",
-            "664f1a8984": "sürekli entegrasyon",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "izleme reddi",
-            "f7a2d9f137": "Telemetri iletimini devre dışı bırakan ortam değişkenleri.",
-            "e058a3c98d": "Telemetri ortam değişkenleri",
             "1686c07fee": "destek",
             "c0494ff48a": "tanılama",
             "8b08f32366": "Uygulama tanılama ve destek paylaşımı denetimleri.",
@@ -14030,13 +14003,11 @@
             "b021b9cb81": "anonim",
             "79c319948b": "kullanım",
             "77d3180def": "telemetri",
-            "b707cc3981": "Anonim özellik kullanım olayları göndererek Orca'nın geliştirilmesine yardımcı olun.",
             "2b5a5c312f": "posthog",
             "4104f6f0f3": "analitik",
             "10124159f1": "gizlilik",
             "aa3b794c17": "Anonim ürün kullanım verileri, tanılama ve telemetri denetimleri.",
-            "a966af0840": "Gizlilik ve Telemetri",
-            "6776226be7": "Anonim Kullanım Verilerini Paylaş"
+            "a966af0840": "Gizlilik ve Telemetri"
           }
         },
         "quick": {
@@ -26833,7 +26804,6 @@
         }
       },
       "hostScope": {
-        "usageDataThisComputer": "Bu anahtar yalnızca bu bilgisayar için geçerlidir. Orca'nın WSL veya SSH üzerinden kurduğu sunucular anonim kullanım verilerini kendileri göndermez. Orca uygulamasını çalıştıran başka bir bilgisayarın kendi anahtarı vardır.",
         "diagnosticsThisComputer": "Dosya, {{host}} üzerindeki değil, bu bilgisayardaki Orca'yı kapsar.",
         "loadFailed": "Bu ana makinenin ayarları yüklenemedi.",
         "updateHostToChange": "Bu ayarı orada değiştirmek için {{host}} üzerindeki Orca'yı güncelleyin.",

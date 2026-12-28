@@ -125,16 +125,6 @@ const BASE_LOCALE_KEY_OVERRIDES = {
     zh: '正在录制快捷键',
     ja: 'ショートカットを記録中'
   },
-  'auto.components.FirstLaunchBanner.fc5cc29955': {
-    ko: '거부',
-    zh: '退出',
-    ja: 'オプトアウト'
-  },
-  'auto.components.FirstLaunchBanner.94cc673726': {
-    ko: '확인',
-    zh: '知道了',
-    ja: '了解'
-  },
   'auto.components.GitHubItemDialog.726db41722': {
     ko: '워크스페이스 열기',
     zh: '打开工作区',

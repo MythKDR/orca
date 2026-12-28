@@ -5136,15 +5136,6 @@
         "c72a5fb234": "Neu starten",
         "6133594b12": "Bisheriges Konto beibehalten"
       },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "Hinweis verwerfen",
-        "94cc673726": "Verstanden",
-        "fc5cc29955": "Nicht teilnehmen",
-        "d1deebb050": "Datenschutzerklärung",
-        "958d2cc31b": "Anonyme Zählungen der genutzten Funktionen helfen uns, die weitere Entwicklung zu priorisieren. Keine Dateiinhalte, Prompts, Terminalausgaben oder sonstigen Daten, die Rückschlüsse auf die Person zulassen. Jederzeit unter Einstellungen -> Datenschutz und Sicherheit -> Datenschutz & Telemetrie änderbar.",
-        "9784b4d7bc": "Mitentscheiden, was als Nächstes entwickelt wird",
-        "fcbee32f08": "Telemetriehinweis"
-      },
       "GitHubItemDialog": {
         "3cd5ae5b7b": "Keine Dateien geändert.",
         "filesUnavailable": "Geänderte Dateien konnten nicht geladen werden.",
@@ -11767,14 +11758,6 @@
           "db3228e01a": "Datei zur Prüfung geöffnet",
           "a2b3505c77": "Datei zur Prüfung erstellt"
         },
-        "PrivacyPane": {
-          "36e0e2e63b": "deaktiviert. Zum erneuten Aktivieren die Variable entfernen und neu starten.",
-          "79a0f3c16c": "Telemetrie ist durch die Umgebungsvariable",
-          "e3970bbbf5": "Telemetrie ist deaktiviert, weil eine CI-Umgebungsvariable gesetzt ist. Die Variable entfernen und neu starten.",
-          "fe904ac984": "Anonyme Nutzungsdaten teilen",
-          "77410e0566": "Datenschutzerklärung",
-          "8bfdd23a88": "Anonyme Zählwerte zur Funktionsnutzung und zu Fehlern senden, um Orca zu verbessern."
-        },
         "QuickCommandsList": {
           "noSearchMatches": "Keine Befehle entsprechen dieser Suche."
         },
@@ -14007,16 +13990,6 @@
         "privacy": {
           "search": {
             "3922051573": "Daten",
-            "e8bc614a18": "Deaktivieren",
-            "d8191ae5ca": "Umgebungsvariable",
-            "94e04427f6": "env",
-            "664f1a8984": "Kontinuierliche Integration",
-            "5854a5c752": "CI",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "Nicht verfolgen",
-            "f7a2d9f137": "Umgebungsvariablen, die die Übertragung von Telemetriedaten deaktivieren.",
-            "e058a3c98d": "Telemetrie-Umgebungsvariablen",
             "1686c07fee": "Support",
             "c0494ff48a": "Diagnose",
             "8b08f32366": "App-Diagnose und Einstellungen zum Teilen von Daten mit dem Support.",
@@ -14027,13 +14000,11 @@
             "b021b9cb81": "Anonym",
             "79c319948b": "Nutzung",
             "77d3180def": "Telemetrie",
-            "b707cc3981": "Zur Verbesserung von Orca anonyme Ereignisse zur Funktionsnutzung senden.",
             "2b5a5c312f": "posthog",
             "4104f6f0f3": "Analyse",
             "10124159f1": "Datenschutz",
             "aa3b794c17": "Anonyme Produktnutzungsdaten, Diagnosen und Telemetrie-Einstellungen.",
-            "a966af0840": "Datenschutz & Telemetrie",
-            "6776226be7": "Anonyme Nutzungsdaten teilen"
+            "a966af0840": "Datenschutz & Telemetrie"
           }
         },
         "quick": {
@@ -26833,7 +26804,6 @@
         }
       },
       "hostScope": {
-        "usageDataThisComputer": "Dieser Schalter gilt nur für diesen Computer. Server, die Orca über WSL oder SSH einrichtet, senden selbst keine anonymen Nutzungsdaten. Ein anderer Computer mit der Orca-App hat seinen eigenen Schalter.",
         "diagnosticsThisComputer": "Die Datei betrifft Orca auf diesem Computer, nicht auf {{host}}.",
         "loadFailed": "Die Einstellungen für diesen Host konnten nicht geladen werden.",
         "updateHostToChange": "Aktualisiere Orca auf {{host}}, um diese Einstellung dort zu ändern.",

@@ -15,7 +15,11 @@ import type {
   AutomaticSwitchProvider,
   AutomaticSwitchTerminalPane
 } from '../../../providers/accounts/automatic-switch-adapter'
-import { initTelemetry, shutdownTelemetry } from '../../../telemetry/client'
+import {
+  _setTelemetryCaptureSinkForTests,
+  initTelemetry,
+  shutdownTelemetry
+} from '../../../telemetry/client'
 import { validate } from '../../../telemetry/validator'
 import { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import { readWorkerPresence } from '../../orchestration/db/worker-presence/worker-presence-store'
@@ -47,11 +51,13 @@ import { TerminalUsageLimit } from './terminal-usage-limit'
 type CapturedTelemetry = { event: string; properties: Record<string, unknown> }
 const { capturedTelemetry } = vi.hoisted(() => {
   Object.assign(globalThis, {
-    ORCA_BUILD_IDENTITY: 'stable',
-    ORCA_POSTHOG_WRITE_KEY: 'phc_test_key'
+    ORCA_BUILD_IDENTITY: 'stable'
   })
   const captured: CapturedTelemetry[] = []
   return { capturedTelemetry: captured }
+})
+_setTelemetryCaptureSinkForTests((event, properties) => {
+  capturedTelemetry.push({ event, properties: { ...properties } })
 })
 
 vi.mock('#shared/app-lifecycle/app-environment', () => ({
@@ -61,17 +67,6 @@ vi.mock('#shared/app-lifecycle/app-environment', () => ({
     getPath: tmpdir
   }),
   hasAppEnvironment: () => true
-}))
-vi.mock('posthog-node', () => ({
-  PostHog: class {
-    optedOut = false
-    capture = (msg: CapturedTelemetry) => void capturedTelemetry.push(msg)
-    optIn = () => Promise.resolve()
-    optOut = () => Promise.resolve()
-    on = () => () => {}
-    flush = () => Promise.resolve()
-    shutdown = () => Promise.resolve()
-  }
 }))
 
 function makeClaudeHarness(options?: {

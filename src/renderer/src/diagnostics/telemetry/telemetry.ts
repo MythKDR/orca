@@ -1,5 +1,5 @@
 // Typed renderer-side wrapper around the preload bridge: gives call sites EventMap type safety, while main stays the single validator.
-// Security invariant: the renderer bundles no PostHog SDK — the sole client lives in main, off the renderer's attack surface.
+// Security invariant: the renderer sends telemetry over IPC only; main validates and admits events.
 
 import type {
   EventName,
@@ -7,9 +7,6 @@ import type {
 } from '../../../../shared/telemetry/telemetry-event-classification'
 import type { TelemetryConsentState } from '../../../../shared/telemetry/telemetry-consent-types'
 import { utcDayIndex } from '../../../../shared/telemetry/telemetry-day'
-
-// Single source-of-truth for the privacy doc URL so FirstLaunchBanner and PrivacyPane can't drift.
-export const PRIVACY_URL = 'https://orca.dev/docs/telemetry'
 
 let lastTerminalUserInputAt: number | null = null
 
@@ -74,21 +71,7 @@ export function trackWithResult<N extends EventName>(
   }
 }
 
-/** Resolve without rejecting so callers can order settings writes after opt-in telemetry. */
-export function setOptIn(optedIn: boolean): Promise<void> {
-  try {
-    return (
-      window.api?.telemetrySetOptIn?.(optedIn)?.catch((err) => {
-        console.warn('[telemetry] IPC setOptIn failed', err)
-      }) ?? Promise.resolve()
-    )
-  } catch (err) {
-    console.warn('[telemetry] IPC setOptIn threw synchronously', err)
-    return Promise.resolve()
-  }
-}
-
-// Fails closed to `pending_banner` when the bridge is missing, so the UI never shows a live toggle we can't confirm.
+// Fails closed to `pending_banner` when the bridge is missing, so callers do not observe without confirmed consent.
 export async function getConsentState(): Promise<TelemetryConsentState> {
   try {
     const result = await window.api?.telemetryGetConsentState?.()
@@ -96,19 +79,5 @@ export async function getConsentState(): Promise<TelemetryConsentState> {
   } catch (err) {
     console.warn('[telemetry] IPC getConsentState failed', err)
     return { effective: 'pending_banner' }
-  }
-}
-
-/** Banner dismissal persists silent opt-in, never telemetry_opted_in. Resolve without rejecting so subsequent settings fetch waits for persistence. */
-export function acknowledgeBanner(): Promise<void> {
-  try {
-    return (
-      window.api?.telemetryAcknowledgeBanner?.()?.catch((err) => {
-        console.warn('[telemetry] IPC acknowledgeBanner failed', err)
-      }) ?? Promise.resolve()
-    )
-  } catch (err) {
-    console.warn('[telemetry] IPC acknowledgeBanner threw synchronously', err)
-    return Promise.resolve()
   }
 }

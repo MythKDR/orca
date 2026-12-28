@@ -8,7 +8,6 @@ import { sanitizeOnboardingUpdate } from '../persistence/applying-settings/onboa
 import type { Store } from '../persistence/loading-store/store'
 import type { OnboardingState } from '../../shared/onboarding/onboarding-state-types'
 import type { ChatUiLaunchTipVariant } from '../../shared/feature-education/chat-ui-launch-tip-audience'
-import { isChatUiLaunchTipDeferredForConsent } from '../telemetry/chat-ui-launch-tip-cohort'
 import { recordAgentHookSetupEnded } from '../telemetry/agent-hook-telemetry'
 
 export function registerOnboardingHandlers(store: Store, ipc: IpcHandleRegistrar): void {
@@ -42,8 +41,6 @@ export function registerOnboardingHandlers(store: Store, ipc: IpcHandleRegistrar
   })
   // 'none' skips the tip this launch without marking it seen, so it returns once consent resolves.
   ipc.handle('onboarding:getChatUiLaunchTipVariant', (): ChatUiLaunchTipVariant =>
-    isChatUiLaunchTipDeferredForConsent()
-      ? 'none'
-      : store.parts.preferences.getChatUiLaunchTipVariant()
+    store.parts.preferences.getChatUiLaunchTipVariant()
   )
 }

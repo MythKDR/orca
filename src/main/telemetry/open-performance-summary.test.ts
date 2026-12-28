@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { gunzipSync } from 'node:zlib'
 import { getDefaultSettings } from '#shared/orca-profiles/constants'
 import type { GlobalSettings } from '#shared/settings/global-settings-types'
 import type { Store } from '../persistence/loading-store/store'
@@ -8,21 +7,17 @@ import { isHealthSampled } from './event-sampling'
 type SentEvent = { event: string; properties: Record<string, unknown> }
 const sentEvents: SentEvent[] = []
 
+async function loadClient() {
+  const client = await import('./client')
+  client._setTelemetryCaptureSinkForTests((event, properties) => {
+    sentEvents.push({ event, properties: { ...properties } })
+  })
+  return client
+}
+
 vi.mock('#shared/app-lifecycle/app-environment', () => ({
   getAppEnvironment: () => ({ getVersion: () => '1.5.0' }),
   hasAppEnvironment: () => true
-}))
-
-vi.mock('../network/http-client', () => ({
-  getMainHttpClient: () => ({
-    fetch: async (_url: string, options: RequestInit) => {
-      const body = Buffer.from(await new Response(options.body).arrayBuffer())
-      const json = body[0] === 0x1f ? gunzipSync(body) : body
-      const { batch }: { batch: SentEvent[] } = JSON.parse(json.toString())
-      sentEvents.push(...batch)
-      return new Response('{}', { status: 200 })
-    }
-  })
 }))
 
 function findInstallId(sampled: boolean): string {
@@ -100,7 +95,6 @@ beforeEach(() => {
     vi.stubEnv(envVar, '')
   }
   vi.stubGlobal('ORCA_BUILD_IDENTITY', 'stable')
-  vi.stubGlobal('ORCA_POSTHOG_WRITE_KEY', 'phc_test_write_key')
 })
 
 afterEach(() => {
@@ -111,7 +105,7 @@ afterEach(() => {
 
 describe('open_performance_summary', () => {
   it('sends counts exactly once across a UTC day change and a quit, keeping chat_first per app run', async () => {
-    const { initTelemetry, shutdownTelemetry } = await import('./client')
+    const { initTelemetry, shutdownTelemetry } = await loadClient()
     const { recordOpenPerformanceCount } = await import('./open-performance-summary')
 
     vi.setSystemTime(new Date('2026-12-24T23:59:00Z'))
@@ -176,7 +170,7 @@ describe('open_performance_summary', () => {
   })
 
   it('sends nothing after an opt-out and ignores unsampled installs', async () => {
-    const { initTelemetry, setOptIn, shutdownTelemetry } = await import('./client')
+    const { initTelemetry, setOptIn, shutdownTelemetry } = await loadClient()
     const { recordOpenPerformanceCount } = await import('./open-performance-summary')
 
     vi.setSystemTime(new Date('2026-12-24T12:00:00Z'))

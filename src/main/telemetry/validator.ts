@@ -1,10 +1,6 @@
 // Use shared event schemas as the runtime contract for untrusted IPC and main callers. Fail closed on unknown names, extra/missing keys, wrong enums/types and overlong strings; cap warnings per name/minute to prevent stderr flooding.
 
-import {
-  commonPropsSchema,
-  type EventName,
-  type EventProps
-} from '../../shared/telemetry/telemetry-event-classification'
+import type { EventName, EventProps } from '../../shared/telemetry/telemetry-event-classification'
 import { eventSchemas } from '../../shared/telemetry/telemetry-event-registry'
 
 export type ValidationResult<N extends EventName> =
@@ -65,6 +61,3 @@ export function validate<N extends EventName>(name: N, props: unknown): Validati
 
   return { ok: true, props: parsed.data as EventProps<N> }
 }
-
-// Keep outgoing common-property revalidation behind the same validator surface.
-export { commonPropsSchema }

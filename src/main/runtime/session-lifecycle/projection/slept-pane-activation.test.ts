@@ -6,7 +6,11 @@ import type {
 import type { WorkspaceSleepNotice } from '../../../../shared/workspace/lifecycle/workspace-sleep'
 import { paneAgentIdentity } from '../../../agent-hooks/server/panes/pane-agent-identity'
 import { Store } from '../../../persistence/loading-store/store'
-import { initTelemetry, shutdownTelemetry } from '../../../telemetry/client'
+import {
+  _setTelemetryCaptureSinkForTests,
+  initTelemetry,
+  shutdownTelemetry
+} from '../../../telemetry/client'
 import {
   setupLayoutOwnerRuntime,
   WORKTREE_ID
@@ -16,26 +20,14 @@ import { committingSpawn } from '../../terminal/layout/bind-first-pane.test-fixt
 type CapturedTelemetry = { event: string; properties: Record<string, unknown> }
 const { capturedTelemetry } = vi.hoisted(() => {
   Object.assign(globalThis, {
-    ORCA_BUILD_IDENTITY: 'stable',
-    ORCA_POSTHOG_WRITE_KEY: 'phc_test_key'
+    ORCA_BUILD_IDENTITY: 'stable'
   })
   const list: CapturedTelemetry[] = []
   return { capturedTelemetry: list }
 })
-
-vi.mock('posthog-node', () => ({
-  PostHog: class {
-    optedOut = false
-    capture(msg: CapturedTelemetry) {
-      capturedTelemetry.push(msg)
-    }
-    optIn = () => Promise.resolve()
-    optOut = () => Promise.resolve()
-    on = () => () => {}
-    flush = () => Promise.resolve()
-    shutdown = () => Promise.resolve()
-  }
-}))
+_setTelemetryCaptureSinkForTests((event, properties) => {
+  capturedTelemetry.push({ event, properties: { ...properties } })
+})
 
 /** A headless server with one live shell pane; its provider's stops wait on `releaseStops`. */
 async function headlessServerWithOnePane() {

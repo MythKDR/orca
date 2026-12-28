@@ -59,8 +59,6 @@ export type TelemetryApi = {
   telemetryGetConsentState: () => Promise<TelemetryConsentState>
   /** Asks main which browser extensions banner this install follows. */
   telemetryAssignBrowserExtensionsBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
-  /** Banner dismissal opts in without emitting telemetry_opted_in; shares the consent rate limit. */
-  telemetryAcknowledgeBanner: () => Promise<void>
   /** Present only in sampled full windows; counts one chat or workspace open outcome. */
   telemetryCountOpen?: (count: OpenPerformanceCountInput) => void
   memory: MemoryApi

@@ -1,16 +1,8 @@
-# PostHog Dashboard: Bun AOT Runtime Rollout (Experimental → 100%)
+# Bun AOT Runtime Rollout (Experimental → 100%)
+
+> Telemetry was removed from this fork: no PostHog events are sent and the provisioning script no longer exists. The dashboard and SQL sections below are retained as reference only; the rollout policy sections remain current.
 
 Use this dashboard to gate graduating the on-demand **Bun AOT runtime** (`experimentalBunAotRuntime`) from Experimental opt-in to 100% default-on across macOS, Linux, and Windows.
-
-## Provision Automatically
-
-```sh
-POSTHOG_PERSONAL_API_KEY="phx_..." \
-POSTHOG_PROJECT_ID="12345" \
-node config/scripts/telemetry/create-bun-aot-posthog-dashboard.mjs
-```
-
-_(Optional: set `POSTHOG_HOST=https://eu.posthog.com` if your project is in EU Cloud; defaults to `https://us.posthog.com`.)_
 
 ---
 

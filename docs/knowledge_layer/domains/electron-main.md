@@ -15,6 +15,7 @@ paths:
   - "src/main/updater/**"
   - "src/main/crash-reporting/**"
   - "src/main/macos-permissions/**"
+  - "src/main/telemetry/**"
 keywords:
   - "electron"
   - "main process"
@@ -26,6 +27,7 @@ keywords:
   - "keychain"
   - "updater"
   - "TCC"
+  - "telemetry"
 ---
 
 # Electron main process: windows, security, secrets, updates
@@ -72,6 +74,13 @@ packaged, signed, remote or headless build.
   `docs/agents-md-refs/macos-daemon-tcc-attribution.md`).
 - Crash reporting and diagnostics are size-bounded before copy/submit
   (`src/main/crash-reporting/**`); submission is single-flight.
+- Telemetry is local-only in this fork: `src/main/telemetry/client.ts` validates,
+  samples and caps events without a network transport. The PostHog SDK, write
+  key, build-time transport checks, consent toggle and first-launch banner were
+  removed; `resolveConsent` treats missing/`null` opt-in as enabled and only an
+  explicit opt-out disables local admission. Feedback, crash reports and
+  diagnostic bundle uploads remain explicit user actions to `orca.dev`; updater,
+  rollout-policy and remote-config fetches are separate feature traffic.
 
 ## Gotchas
 

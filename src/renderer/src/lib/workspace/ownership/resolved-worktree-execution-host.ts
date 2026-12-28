@@ -1,9 +1,11 @@
 import {
   LOCAL_EXECUTION_HOST_ID,
   parseExecutionHostId,
+  toRuntimeExecutionHostId,
   toSshExecutionHostId,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
+import { runtimeEnvironmentIdUnlessTwin } from './resolve-owner'
 import { getFixedWorkspaceOperationRoute } from './fixed-workspace-operation-route'
 import {
   folderWorkspaceKey,
@@ -80,6 +82,18 @@ export function getResolvedExecutionHostIdForWorktree(
       worktreeId,
       preferredHostId
     )?.hostId ?? null
+  )
+}
+
+/** The host the window ownership snapshot keys a workspace under. */
+export function getWindowExecutionHostIdForWorktree(
+  state: WorktreeRuntimeOwnerState,
+  worktreeId: string
+): ExecutionHostId | null {
+  const environmentId = runtimeEnvironmentIdUnlessTwin(state, worktreeId)
+  return (
+    getResolvedExecutionHostIdForWorktree(state, worktreeId) ??
+    (environmentId ? toRuntimeExecutionHostId(environmentId) : null)
   )
 }
 

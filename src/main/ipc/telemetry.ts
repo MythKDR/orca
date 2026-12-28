@@ -5,7 +5,7 @@ import { consumeConsentMutationToken } from '../telemetry/burst-cap'
 import type { BrowserExtensionsBannerAssignmentReply } from '../../shared/browser/extensions/browser-extensions-banner'
 import { isTrustedBrowserRenderer } from './browser/browser-renderer-trust'
 import { hasTrackedAgentDashboardActiveToday } from '../telemetry/agent-dashboard-active-days'
-import { persistBannerAcknowledgeWithoutEmitting, setOptIn, track } from '../telemetry/client'
+import { setOptIn, track } from '../telemetry/client'
 import { recordOpenPerformanceCount } from '../telemetry/open-performance-summary'
 import { getCohortAtEmit } from '../telemetry/cohort-classifier'
 import { getOnboardingCohortAtEmit } from '../telemetry/onboarding-cohort-classifier'
@@ -190,22 +190,5 @@ export function registerTelemetryHandlers(store: Store): void {
       return { effective: 'pending_banner' }
     }
     return resolveConsent(storeRef.getSettings())
-  })
-
-  ipcMain.handle('telemetry:acknowledgeBanner', (_event): Promise<void> | void => {
-    // Silent banner acknowledgement must not emit telemetry_opted_in.
-    if (!storeRef) {
-      return
-    }
-    // Only a pending existing-user notice may silently opt in; resolved consent is immutable here.
-    const telemetry = storeRef.getSettings().telemetry
-    if (telemetry?.existedBeforeTelemetryRelease !== true || telemetry?.optedIn !== null) {
-      return
-    }
-    // Silent acknowledgement also needs the disk-write mutation cap.
-    if (!consumeConsentMutationToken()) {
-      return
-    }
-    return persistBannerAcknowledgeWithoutEmitting()
   })
 }

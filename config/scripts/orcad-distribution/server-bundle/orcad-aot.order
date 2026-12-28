@@ -2139,10 +2139,6 @@ M 958 src/main/telemetry/chat-ui-launch-tip-cohort.ts
 F 958 0 b0 - 1:1
 M 959 src/main/telemetry/cohort-classifier.ts
 F 959 0 b0 - 1:1
-M 960 src/main/telemetry/posthog-transport.ts
-F 960 0 b0 - 1:1
-M 961 src/main/telemetry/posthog-client-start.ts
-F 961 0 b0 - 1:1
 M 962 src/main/telemetry/picker-accept-rollup.ts
 F 962 0 b0 - 1:1
 M 963 src/main/telemetry/remote-outcome-rollup.ts

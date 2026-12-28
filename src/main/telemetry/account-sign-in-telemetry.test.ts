@@ -11,7 +11,7 @@ import { CODEX_SIGN_IN_CLOSED_EARLY_MESSAGE } from '../../shared/agent-accounts/
 import type { Store } from '../persistence/loading-store/store'
 import { classifySignInError, signInError } from './account-sign-in-telemetry'
 import { validate } from './validator'
-import { initTelemetry, shutdownTelemetry, track } from './client'
+import { _setTelemetryCaptureSinkForTests, initTelemetry, shutdownTelemetry, track } from './client'
 import { AgyForeignCredentialAuthority } from '../antigravity/credentials/agy-launch-credential-authority'
 import { CLAUDE_PASTED_CODE_REJECTED_MESSAGE } from '../claude-accounts/sign-in/claude-pasted-code-login'
 
@@ -19,8 +19,7 @@ type Captured = { event: string; properties: Record<string, unknown> }
 type AppServerNotif = (method: string, params: unknown) => void
 const { captured, agyState, copyCompletion, appRoot } = vi.hoisted(() => {
   Object.assign(globalThis, {
-    ORCA_BUILD_IDENTITY: 'stable',
-    ORCA_POSTHOG_WRITE_KEY: 'phc_test_key'
+    ORCA_BUILD_IDENTITY: 'stable'
   })
   const list: Captured[] = []
   const agy: { child: unknown } = { child: null }
@@ -28,19 +27,6 @@ const { captured, agyState, copyCompletion, appRoot } = vi.hoisted(() => {
   return { captured: list, agyState: agy, copyCompletion: copy, appRoot: { dir: '' } }
 })
 
-vi.mock('posthog-node', () => ({
-  PostHog: class {
-    optedOut = false
-    capture(msg: Captured) {
-      captured.push(msg)
-    }
-    optIn = () => Promise.resolve()
-    optOut = () => Promise.resolve()
-    on = () => () => {}
-    flush = () => Promise.resolve()
-    shutdown = () => Promise.resolve()
-  }
-}))
 vi.mock('../../shared/app-lifecycle/app-environment', () => ({
   getAppEnvironment: () => ({
     getVersion: () => '1.5.0',
@@ -91,6 +77,9 @@ const makeRoot = () => {
   return dir
 }
 const signInEvents = () => captured.filter((c) => c.event === 'account_sign_in_result')
+_setTelemetryCaptureSinkForTests((event, properties) => {
+  captured.push({ event, properties: { ...properties } })
+})
 
 function makeStore(optedIn: boolean | null, installId = 'install-sign-in-test'): Store {
   let settings: GlobalSettings = {

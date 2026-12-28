@@ -3,7 +3,12 @@ import { clearHostQuitPending } from '../../../host/host-shutdown-state'
 import { Store } from '../../../persistence/loading-store/store'
 import { installProviderRelayRoute } from '../../../provider-relay/app-provider-relays'
 import { registerCodexServerTelemetry } from '../../../startup/main-process-observers'
-import { initTelemetry, setOptIn, shutdownTelemetry } from '../../../telemetry/client'
+import {
+  _setTelemetryCaptureSinkForTests,
+  initTelemetry,
+  setOptIn,
+  shutdownTelemetry
+} from '../../../telemetry/client'
 import {
   reportCodexServerLaunch,
   setCodexServerLaunchTelemetry,
@@ -15,32 +20,14 @@ import { chat, fakeCodex, launch } from './codex-shared-server-pool-fixture'
 type CapturedTelemetry = { event: string; properties: Record<string, unknown> }
 const { capturedTelemetry } = vi.hoisted(() => {
   Object.assign(globalThis, {
-    ORCA_BUILD_IDENTITY: 'stable',
-    ORCA_POSTHOG_WRITE_KEY: 'phc_test_key'
+    ORCA_BUILD_IDENTITY: 'stable'
   })
   const list: CapturedTelemetry[] = []
   return { capturedTelemetry: list }
 })
-
-vi.mock('posthog-node', () => ({
-  PostHog: class {
-    optedOut = false
-    capture(msg: CapturedTelemetry) {
-      capturedTelemetry.push(msg)
-    }
-    optIn = () => {
-      this.optedOut = false
-      return Promise.resolve()
-    }
-    optOut = () => {
-      this.optedOut = true
-      return Promise.resolve()
-    }
-    on = () => () => {}
-    flush = () => Promise.resolve()
-    shutdown = () => Promise.resolve()
-  }
-}))
+_setTelemetryCaptureSinkForTests((event, properties) => {
+  capturedTelemetry.push({ event, properties: { ...properties } })
+})
 
 afterEach(async () => {
   await shutdownTelemetry()

@@ -22,30 +22,19 @@ import { WorkspaceCleanupRunner } from '../workspaces/cleanup/workspace-cleanup-
 import { appOpenedSettingProps } from './app-opened-setting-props'
 import * as bc from './bot-cleanup-outcomes'
 import * as bo from './bot-outcomes'
-import { initTelemetry, shutdownTelemetry } from './client'
+import { _setTelemetryCaptureSinkForTests, initTelemetry, shutdownTelemetry } from './client'
 import { resetEventSamplingForSession } from './event-sampling'
-vi.hoisted(() =>
-  Object.assign(globalThis, { ORCA_BUILD_IDENTITY: 'stable', ORCA_POSTHOG_WRITE_KEY: 'phc_test' })
-)
+vi.hoisted(() => Object.assign(globalThis, { ORCA_BUILD_IDENTITY: 'stable' }))
 const captured: { event: string; properties: Record<string, unknown> }[] = []
 const ipcHandlers = new Map<string, (...a: unknown[]) => unknown>()
 let [captureThrow, settingsThrow] = [false, false]
-const NOOP = async () => {}
-vi.mock('posthog-node', () => ({
-  PostHog: class {
-    optOut = NOOP
-    optIn = NOOP
-    flush = NOOP
-    shutdown = NOOP
-    on = () => () => {}
-    capture = (m: { event: string; properties: Record<string, unknown> }) => {
-      if (captureThrow) {
-        throw new Error('capture boom')
-      }
-      captured.push(m)
-    }
+_setTelemetryCaptureSinkForTests((event, properties) => {
+  if (captureThrow) {
+    throw new Error('capture boom')
   }
-}))
+  captured.push({ event, properties: { ...properties } })
+})
+const NOOP = async () => {}
 vi.mock('electron', () => ({
   BrowserWindow: { fromWebContents: () => null },
   ipcMain: { handle: (c: string, f: (...a: unknown[]) => unknown) => void ipcHandlers.set(c, f) }

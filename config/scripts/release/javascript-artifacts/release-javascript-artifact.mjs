@@ -71,10 +71,8 @@ export function releaseJavascriptConfiguration(root, env = process.env) {
   }
   if (identity === 'dev') {
     assert(!env.ORCA_BUILD_IDENTITY, 'Development bundle must not set an official build identity')
-    assert(!env.ORCA_POSTHOG_WRITE_KEY, 'Development bundle must not set a release telemetry key')
   } else {
     assert.equal(env.ORCA_BUILD_IDENTITY, identity, 'Release build identity differs from version')
-    assert(env.ORCA_POSTHOG_WRITE_KEY, 'Missing release telemetry key')
   }
   assert(env.ORCA_DIAGNOSTICS_TOKEN_URL, 'Missing release diagnostics URL')
   return {
@@ -83,7 +81,7 @@ export function releaseJavascriptConfiguration(root, env = process.env) {
     packageManager,
     identity,
     diagnosticsTokenUrl: env.ORCA_DIAGNOSTICS_TOKEN_URL,
-    telemetryKeySha256: identity === 'dev' ? null : sha256(env.ORCA_POSTHOG_WRITE_KEY)
+    telemetryKeySha256: null
   }
 }
 

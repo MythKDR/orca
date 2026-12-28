@@ -1,6 +1,4 @@
-import { TELEMETRY_INSTALL_ID_MAX_LENGTH } from './telemetry-settings-types'
-import { z } from 'zod'
-import { lazyZodSchema } from '../schema/lazy-zod-schema'
+import type { z } from 'zod'
 
 import type { eventSchemas } from './telemetry-event-registry'
 import type { cohortSchema } from './schemas/telemetry-onboarding-foundation-schemas'
@@ -102,36 +100,3 @@ void _onboardingCohortRosterSyncCheck
 export function isOnboardingEvent(name: EventName): boolean {
   return ONBOARDING_COHORT_SET.has(name)
 }
-
-// Only official CI builds transmit; contributor/dev builds console-mirror, so no env discriminator is needed.
-export const commonPropsSchema = lazyZodSchema(() =>
-  z
-    .object({
-      app_version: z.string().max(64),
-      platform: z.string().max(64),
-      arch: z.string().max(64),
-      os_release: z.string().max(64),
-      // Empty IDs merge unrelated users/sessions in analytics.
-      install_id: z.string().min(1).max(TELEMETRY_INSTALL_ID_MAX_LENGTH),
-      session_id: z.string().min(1).max(64),
-      orca_channel: z.enum(['stable', 'rc']),
-      onboarding_language_v1: z.enum(['control', 'treatment']).optional(),
-      onboarding_agent_surface_v1: z.enum(['control', 'treatment']).optional(),
-      chat_ui_launch_tip_v1: z
-        .enum([
-          'control',
-          'treatment',
-          'treatment-live-switch',
-          'treatment-swapped-buttons',
-          'treatment-center'
-        ])
-        .optional(),
-      chat_ui_launch_tip_button_emphasis_v1: z.enum(['normal', 'swapped']).optional(),
-      chat_ui_launch_tip_rollout_v1: z.enum(['control', 'treatment']).optional(),
-      chat_ui_launch_tip_targeting_v1: z
-        .enum(['all', 'eligible-harnesses', 'not-switched'])
-        .optional()
-    })
-    .strict()
-)
-export type CommonProps = z.infer<typeof commonPropsSchema>

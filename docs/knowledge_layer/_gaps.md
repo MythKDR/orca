@@ -16,7 +16,6 @@ an entry because "it is obvious now".
 | Computer use                        | `src/main/computer`, `native/computer-use-*`, emulator streaming, permissions                          | extend `platform-native.md`                 |
 | Jira / Linear / Google integrations | Auth, rate limits, caching, error surfaces                                                             | new `integrations.md`                       |
 | Speech / text generation            | Provider selection, streaming, fallbacks                                                               | new doc when touched                        |
-| Telemetry                           | What is collected, where events go, opt-out                                                            | extend `electron-main.md`                   |
 | Release process                     | Release cut workflow, channels, rollback, version pinning                                              | extend `build-and-test.md`                  |
 | Localization quality                | No automated check that translations read naturally; only structure and coverage are enforced          | `localization.md`                           |
 
@@ -38,3 +37,4 @@ an entry because "it is obvious now".
 | Platform and native helpers                                       | `domains/platform-native.md`              |
 | Renderer design system and fixtures                               | `domains/renderer-ui.md`                  |
 | Electron main security and secrets                                | `domains/electron-main.md`                |
+| Telemetry (local-only admission, no PostHog transport)            | `domains/electron-main.md`                |

@@ -93,7 +93,7 @@ export function renderPrivacySettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element {
-  const { model, navigation, view } = context
+  const { navigation, view } = context
   return (
     <SettingsSection
       id="privacy"
@@ -104,7 +104,7 @@ export function renderPrivacySettingsSection(
       )}
       searchEntries={navigation.getSectionSearchEntries('privacy')}
     >
-      {view.isSectionMounted('privacy') ? <PrivacyPane settings={model.settings} /> : null}
+      {view.isSectionMounted('privacy') ? <PrivacyPane /> : null}
     </SettingsSection>
   )
 }
